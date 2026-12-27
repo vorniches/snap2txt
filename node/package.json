@@ -1,0 +1,20 @@
+{
+  "name": "snap2txt",
+  "version": "1.0.0",
+  "description": "Carry a project into any web chat and bring the answer back into your files. No agent, no API key.",
+  "keywords": ["llm", "prompt", "context", "chatgpt", "claude", "gemini", "clipboard", "codebase"],
+  "homepage": "https://github.com/vorniches/snap2txt#readme",
+  "bugs": "https://github.com/vorniches/snap2txt/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vorniches/snap2txt.git",
+    "directory": "node"
+  },
+  "license": "MIT",
+  "author": "Sergei Vorniches",
+  "type": "module",
+  "bin": { "snap2txt": "bin/snap2txt.js" },
+  "files": ["bin", "lib"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

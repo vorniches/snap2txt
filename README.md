@@ -17,6 +17,12 @@ pipx install snap2txt
 
 `uv tool install snap2txt` and `pip install snap2txt` work as well. Python 3.9 or newer is needed.
 
+There is a version for Node.js 20 or newer that does the same:
+
+```bash
+npx snap2txt --copy
+```
+
 ## A conversation
 
 **1. Give the model the project, or the part that matters.**
@@ -134,7 +140,11 @@ Use the copy button of the chat. Text selected with the mouse often loses its in
 uv run pytest
 ```
 
-[tests/cases/apply.json](tests/cases/apply.json) holds answers of models and what has to become of the files. It does not depend on Python, so other implementations can use it too.
+[tests/cases/apply.json](tests/cases/apply.json) holds answers of models and what has to become of the files. Both versions are tested on it. The Node.js version lies in [node](node), and its tests also compare the two:
+
+```bash
+cd node && npm test
+```
 
 ## License
 
