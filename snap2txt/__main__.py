@@ -1,5 +1,6 @@
-# snap2txt/__main__.py
-from snap2txt.saver import main
+import sys
 
-if __name__ == '__main__':
-    main()
+from snap2txt.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())

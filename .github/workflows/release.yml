@@ -1,0 +1,30 @@
+name: Release
+
+# Publishing a release on GitHub sends the package to PyPI through Trusted Publishing.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m pip install build pytest .
+      - run: python -m pytest
+      - name: Check that the tag is the version of the package
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$TAG" = "v$(python -c 'import snap2txt; print(snap2txt.__version__)')"
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
