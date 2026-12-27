@@ -1,0 +1,450 @@
+[
+ {
+  "name": "edit inside of prose and a code block",
+  "files": {
+   "a.py": "def a():\n    return 1\n\ndef b():\n    return 1\n"
+  },
+  "answer": "Sure!\n\n```python\n@@snap edit a.py\n@@find\ndef b():\n    return 1\n@@replace\ndef b():\n    return 2\n@@end\n```\nDone.",
+  "after": {
+   "a.py": "def a():\n    return 1\n\ndef b():\n    return 2\n"
+  }
+ },
+ {
+  "name": "several pairs in one block",
+  "files": {
+   "a.py": "one\ntwo\nthree\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\none\n@@replace\n1\n@@find\nthree\n@@replace\n3\n@@end\n",
+  "after": {
+   "a.py": "1\ntwo\n3\n"
+  }
+ },
+ {
+  "name": "two blocks for one file",
+  "files": {
+   "a.py": "one\ntwo\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\none\n@@replace\n1\n@@end\n@@snap edit a.py\n@@find\ntwo\n@@replace\n2\n@@end\n",
+  "after": {
+   "a.py": "1\n2\n"
+  }
+ },
+ {
+  "name": "empty replace removes the lines",
+  "files": {
+   "a.py": "one\ntwo\nthree\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\ntwo\n@@replace\n@@end\n",
+  "after": {
+   "a.py": "one\nthree\n"
+  }
+ },
+ {
+  "name": "removing the last line keeps the missing line break",
+  "files": {
+   "a.py": "one\ntwo"
+  },
+  "answer": "@@snap edit a.py\n@@find\ntwo\n@@replace\n@@end\n",
+  "after": {
+   "a.py": "one"
+  }
+ },
+ {
+  "name": "no line break at the end stays so",
+  "files": {
+   "a.py": "one\ntwo"
+  },
+  "answer": "@@snap edit a.py\n@@find\ntwo\n@@replace\n2\n3\n@@end\n",
+  "after": {
+   "a.py": "one\n2\n3"
+  }
+ },
+ {
+  "name": "windows line endings stay",
+  "files": {
+   "a.py": "one\r\ntwo\r\nthree\r\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\ntwo\n@@replace\n2\n2b\n@@end\n",
+  "after": {
+   "a.py": "one\r\n2\r\n2b\r\nthree\r\n"
+  }
+ },
+ {
+  "name": "mixed line endings of other lines stay",
+  "files": {
+   "a.py": "one\r\ntwo\nthree\r\nfour\r\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\nthree\n@@replace\n3\n@@end\n",
+  "after": {
+   "a.py": "one\r\ntwo\n3\r\nfour\r\n"
+  }
+ },
+ {
+  "name": "answer with windows line endings",
+  "files": {
+   "a.py": "one\ntwo\n"
+  },
+  "answer": "@@snap edit a.py\r\n@@find\r\ntwo\r\n@@replace\r\n2\r\n@@end\r\n",
+  "after": {
+   "a.py": "one\n2\n"
+  }
+ },
+ {
+  "name": "spaces at line ends do not matter in find",
+  "files": {
+   "a.py": "one  \ntwo\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\none\ntwo   \n@@replace\n1\n@@end\n",
+  "after": {
+   "a.py": "1\n"
+  }
+ },
+ {
+  "name": "exact match wins over one without trailing spaces",
+  "files": {
+   "a.py": "x \nx\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\nx\n@@replace\ny\n@@end\n",
+  "after": {
+   "a.py": "x \ny\n"
+  }
+ },
+ {
+  "name": "create in new folders",
+  "files": {},
+  "answer": "@@snap create src/new/a.py\nx = 1\n@@end",
+  "after": {
+   "src/new/a.py": "x = 1\n"
+  }
+ },
+ {
+  "name": "create an empty file",
+  "files": {},
+  "answer": "@@snap create pkg/__init__.py\n@@end",
+  "after": {
+   "pkg/__init__.py": ""
+  }
+ },
+ {
+  "name": "create, then edit",
+  "files": {},
+  "answer": "@@snap create a.py\none\n@@end\n@@snap edit a.py\n@@find\none\n@@replace\n1\n@@end\n",
+  "after": {
+   "a.py": "1\n"
+  }
+ },
+ {
+  "name": "rewrite keeps windows line endings",
+  "files": {
+   "a.py": "one\r\ntwo\r\n"
+  },
+  "answer": "@@snap rewrite a.py\n1\n2\n@@end",
+  "after": {
+   "a.py": "1\r\n2\r\n"
+  }
+ },
+ {
+  "name": "delete",
+  "files": {
+   "a.py": "x\n",
+   "b.py": "y\n"
+  },
+  "answer": "@@snap delete a.py\n@@end",
+  "after": {
+   "b.py": "y\n"
+  }
+ },
+ {
+  "name": "quoted path with spaces",
+  "files": {
+   "my file.py": "x\n"
+  },
+  "answer": "@@snap edit \"my file.py\"\n@@find\nx\n@@replace\ny\n@@end\n",
+  "after": {
+   "my file.py": "y\n"
+  }
+ },
+ {
+  "name": "path in backticks, with ./ in front",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap edit `./a.py`\n@@find\nx\n@@replace\ny\n@@end\n",
+  "after": {
+   "a.py": "y\n"
+  }
+ },
+ {
+  "name": "backslashes in the path",
+  "files": {
+   "src/a.py": "x\n"
+  },
+  "answer": "@@snap edit src\\a.py\n@@find\nx\n@@replace\ny\n@@end\n",
+  "after": {
+   "src/a.py": "y\n"
+  }
+ },
+ {
+  "name": "code block inside of the markers",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap rewrite a.py\n```python\ny = 1\n```\n@@end",
+  "after": {
+   "a.py": "y = 1\n"
+  }
+ },
+ {
+  "name": "code blocks inside of find and replace",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\n```python\nx\n```\n@@replace\n```python\ny\n```\n@@end\n",
+  "after": {
+   "a.py": "y\n"
+  }
+ },
+ {
+  "name": "code block that belongs to markdown stays",
+  "files": {},
+  "answer": "@@snap create a.md\n```bash\nls\n```\n@@end",
+  "after": {
+   "a.md": "```bash\nls\n```\n"
+  }
+ },
+ {
+  "name": "block indented inside of a list",
+  "files": {
+   "a.py": "if x:\n    y\n"
+  },
+  "answer": "1. Change:\n\n   ```\n   @@snap edit a.py\n   @@find\n       y\n   @@replace\n       z\n   @@end\n   ```",
+  "after": {
+   "a.py": "if x:\n    z\n"
+  }
+ },
+ {
+  "name": "marker lines as contents",
+  "files": {},
+  "answer": "@@snap create a.txt\n@@@end\n@@@@snap edit b\n@@ -1 +1 @@\n@@end",
+  "after": {
+   "a.txt": "@@end\n@@@snap edit b\n@@ -1 +1 @@\n"
+  }
+ },
+ {
+  "name": "form feeds are no line breaks",
+  "files": {
+   "a.c": "one\ftwo\nthree\n"
+  },
+  "answer": "@@snap edit a.c\n@@find\nthree\n@@replace\n3\n@@end\n",
+  "after": {
+   "a.c": "one\ftwo\n3\n"
+  }
+ },
+ {
+  "name": "already like this",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap create a.py\nx\n@@end",
+  "after": {
+   "a.py": "x\n"
+  }
+ },
+ {
+  "name": "find is not in the file",
+  "files": {
+   "a.py": "def a():\n    return 1\n\ndef b():\n    return 1\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\ndef c():\n@@replace\ndef d():\n@@end\n",
+  "problem": "not in the file"
+ },
+ {
+  "name": "find is there twice",
+  "files": {
+   "a.py": "def a():\n    return 1\n\ndef b():\n    return 1\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\n    return 1\n@@replace\n    return 2\n@@end\n",
+  "problem": "occur 2 times (at lines 2, 5)"
+ },
+ {
+  "name": "part of a line is not enough",
+  "files": {
+   "a.py": "value = 1\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\nvalue\n@@replace\nv\n@@end\n",
+  "problem": "not in the file"
+ },
+ {
+  "name": "indentation is not guessed",
+  "files": {
+   "a.py": "    x\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\nx\n@@replace\ny\n@@end\n",
+  "problem": "not in the file"
+ },
+ {
+  "name": "applied before",
+  "files": {
+   "a.py": "new\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\nold\n@@replace\nnew\n@@end\n",
+  "problem": "already are"
+ },
+ {
+  "name": "one bad block stops all",
+  "files": {
+   "a.py": "x\n",
+   "b.py": "x\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\nx\n@@replace\ny\n@@end\n@@snap edit b.py\n@@find\nz\n@@replace\ny\n@@end\n",
+  "problem": "Block 2, edit b.py"
+ },
+ {
+  "name": "cut off answer",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap rewrite a.py\ny",
+  "problem": "no @@end"
+ },
+ {
+  "name": "next block before the end",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap rewrite a.py\ny\n@@snap delete a.py\n@@end",
+  "problem": "no @@end"
+ },
+ {
+  "name": "pairs closed one by one",
+  "files": {
+   "a.py": "one\ntwo\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\none\n@@replace\n1\n@@end\n@@find\ntwo\n@@replace\n2\n@@end\n",
+  "problem": "outside of a block"
+ },
+ {
+  "name": "find without replace",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\nx\n@@end",
+  "problem": "pairs of"
+ },
+ {
+  "name": "empty find",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap edit a.py\n@@find\n\n@@replace\ny\n@@end\n",
+  "problem": "@@find is empty"
+ },
+ {
+  "name": "unknown command",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap rename a.py\n@@end",
+  "problem": "is not one of"
+ },
+ {
+  "name": "create over a file",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap create a.py\ny\n@@end",
+  "problem": "exists already"
+ },
+ {
+  "name": "edit without a file",
+  "files": {},
+  "answer": "@@snap edit a.py\n@@find\nx\n@@replace\ny\n@@end\n",
+  "problem": "no such file"
+ },
+ {
+  "name": "rewrite without a file",
+  "files": {},
+  "answer": "@@snap rewrite a.py\ny\n@@end",
+  "problem": "no such file"
+ },
+ {
+  "name": "delete with lines",
+  "files": {
+   "a.py": "x\n"
+  },
+  "answer": "@@snap delete a.py\nx\n@@end",
+  "problem": "has no lines"
+ },
+ {
+  "name": "path: parent folder",
+  "files": {},
+  "answer": "@@snap create ../x.py\nx\n@@end",
+  "problem": "inside the project"
+ },
+ {
+  "name": "path: hidden parent folder",
+  "files": {},
+  "answer": "@@snap create a/../../x.py\nx\n@@end",
+  "problem": "inside the project"
+ },
+ {
+  "name": "path: backslash parent folder",
+  "files": {},
+  "answer": "@@snap create ..\\x.py\nx\n@@end",
+  "problem": "inside the project"
+ },
+ {
+  "name": "path: absolute path",
+  "files": {},
+  "answer": "@@snap create /tmp/x.py\nx\n@@end",
+  "problem": "inside the project"
+ },
+ {
+  "name": "path: home folder",
+  "files": {},
+  "answer": "@@snap create ~/x.py\nx\n@@end",
+  "problem": "inside the project"
+ },
+ {
+  "name": "path: drive",
+  "files": {},
+  "answer": "@@snap create C:\\x.py\nx\n@@end",
+  "problem": "inside the project"
+ },
+ {
+  "name": "path: git",
+  "files": {},
+  "answer": "@@snap create .git/hooks/pre-commit\nx\n@@end",
+  "problem": "off limits"
+ },
+ {
+  "name": "path: git in capitals",
+  "files": {},
+  "answer": "@@snap create .GIT/config\nx\n@@end",
+  "problem": "off limits"
+ },
+ {
+  "name": "path: nested git",
+  "files": {},
+  "answer": "@@snap create sub/.git/config\nx\n@@end",
+  "problem": "off limits"
+ },
+ {
+  "name": "path: secrets",
+  "files": {},
+  "answer": "@@snap create .env\nx\n@@end",
+  "problem": "off limits"
+ },
+ {
+  "name": "path: secrets in capitals",
+  "files": {},
+  "answer": "@@snap create a/.ENV.local\nx\n@@end",
+  "problem": "off limits"
+ },
+ {
+  "name": "path: invisible characters",
+  "files": {},
+  "answer": "@@snap create .g\u200cit/config\nx\n@@end",
+  "problem": "invisible"
+ }
+]

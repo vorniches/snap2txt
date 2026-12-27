@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snap2txt"
+description = "Carry a project into any web chat and bring the answer back into your files. No agent, no API key."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sergei Vorniches", email = "vorniches@gmail.com" }]
+requires-python = ">=3.9"
+dynamic = ["version"]
+keywords = ["llm", "prompt", "context", "chatgpt", "claude", "gemini", "clipboard", "codebase"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/vorniches/snap2txt"
+Issues = "https://github.com/vorniches/snap2txt/issues"
+Changelog = "https://github.com/vorniches/snap2txt/blob/master/CHANGELOG.md"
+
+[project.scripts]
+snap2txt = "snap2txt.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["snap2txt"]
+
+[tool.setuptools.dynamic]
+version = { attr = "snap2txt.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

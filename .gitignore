@@ -2,3 +2,7 @@ dist/
 build/
 *.egg-info/
 __pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+project_contents*.txt
